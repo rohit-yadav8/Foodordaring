@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation - Quick Bite</title>
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <style>
+    .confirmation-wrap {
+      min-height: 100vh;
+      background: linear-gradient(145deg, hsl(208, 85%, 97%), hsl(20, 100%, 97%));
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .confirmation-card {
+      width: min(760px, 100%);
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      border: 1px solid hsl(210, 16%, 92%);
+    }
+
+    .confirmation-head {
+      background: linear-gradient(135deg, hsl(208, 85%, 55%), hsl(20, 85%, 62%));
+      color: var(--white);
+      padding: 26px 24px;
+    }
+
+    .confirmation-head h1 {
+      font-size: clamp(2rem, 2.5vw, 3rem);
+      margin-block-end: 8px;
+      line-height: 1.1;
+    }
+
+    .confirmation-head p {
+      opacity: 0.95;
+      font-size: var(--fs-11);
+    }
+
+    .confirmation-body {
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .summary-card,
+    .payment-card {
+      border: 1px solid hsl(210, 16%, 90%);
+      border-radius: 12px;
+      padding: 18px;
+      background: hsl(210, 20%, 99%);
+    }
+
+    .summary-card h2,
+    .payment-card h2 {
+      font-size: var(--fs-9);
+      margin-block-end: 12px;
+      color: var(--jet);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--fs-11);
+      color: var(--sonic-silver);
+      margin-block-end: 9px;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid hsl(210, 16%, 88%);
+      padding-top: 10px;
+      margin-top: 10px;
+      font-weight: 700;
+      color: var(--jet);
+      font-size: var(--fs-10);
+    }
+
+    .payment-options {
+      display: grid;
+      gap: 10px;
+      margin-block-end: 10px;
+    }
+
+    .payment-option {
+      border: 1px solid hsl(210, 16%, 85%);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--white);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .payment-option.selected {
+      border-color: hsl(208, 88%, 52%);
+      box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.15);
+      background: hsl(210, 100%, 99%);
+    }
+
+    .method-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: hsl(210, 16%, 95%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: hsl(210, 24%, 22%);
+      font-size: 16px;
+    }
+
+    .upi-note {
+      font-size: var(--fs-12);
+      color: var(--sonic-silver);
+      display: none;
+      margin-top: 6px;
+    }
+
+    .upi-app-grid {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .upi-app-option {
+      border: 1px solid hsl(210, 16%, 85%);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--white);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .upi-app-option.selected {
+      border-color: hsl(208, 88%, 52%);
+      box-shadow: 0 0 0 2px rgba(47, 128, 237, 0.12);
+      background: hsl(210, 100%, 99%);
+    }
+
+    .upi-app-option img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: contain;
+      background: hsl(210, 20%, 97%);
+      padding: 2px;
+    }
+
+    .payment-detail-panel {
+      margin-top: 12px;
+      border: 1px dashed hsl(210, 16%, 82%);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: hsl(210, 20%, 98%);
+      font-size: var(--fs-12);
+      color: var(--sonic-silver);
+    }
+
+    .card-brands {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      border: 1px solid hsl(210, 16%, 82%);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 1.1rem;
+      color: hsl(210, 24%, 22%);
+      background: var(--white);
+      font-weight: 600;
+    }
+
+    .status-card {
+      border: 1px solid hsl(210, 16%, 90%);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: hsl(210, 20%, 99%);
+    }
+
+    .status-card h2 {
+      font-size: var(--fs-9);
+      margin-bottom: 10px;
+      color: var(--jet);
+    }
+
+    .status-list {
+      display: grid;
+      gap: 8px;
+      color: var(--sonic-silver);
+      font-size: var(--fs-11);
+    }
+
+    .status-list strong {
+      color: var(--jet);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .actions .btn {
+      flex: 1;
+      justify-content: center;
+      min-width: 180px;
+    }
+
+    @media (max-width: 991px) {
+      .confirmation-wrap {
+        padding: 16px;
+      }
+
+      .confirmation-head,
+      .confirmation-body {
+        padding: 20px;
+      }
+
+      .actions .btn {
+        min-width: 150px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .confirmation-card {
+        border-radius: 12px;
+      }
+
+      .confirmation-head h1 {
+        font-size: 2.4rem;
+      }
+
+      .summary-row {
+        font-size: 1.3rem;
+      }
+
+      .upi-app-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .actions .btn {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 479px) {
+      .confirmation-wrap {
+        padding: 10px;
+      }
+
+      .confirmation-head,
+      .confirmation-body {
+        padding: 16px;
+      }
+
+      .payment-option,
+      .upi-app-option {
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="confirmation-wrap">
+    <section class="confirmation-card">
+      <div class="confirmation-head">
+        <h1>Thank You For Choosing Us</h1>
+        <p>Your order is placed successfully. It will be prepared in about 40 mins and delivered soon.</p>
+      </div>
+
+      <div class="confirmation-body">
+        <div class="summary-card">
+          <h2>Order Summary</h2>
+          <p style="margin-bottom: 12px; color: var(--jet); font-weight: 600;">Restaurant: <span id="order-restaurant">-</span></p>
+          <div class="summary-row"><span>Subtotal</span><span id="order-subtotal">Rs 0</span></div>
+          <div class="summary-row"><span>Delivery Charge</span><span id="order-delivery">Rs 0</span></div>
+          <div class="summary-row"><span>Tax (18%)</span><span id="order-tax">Rs 0</span></div>
+          <div class="summary-row"><span>Coupon Discount</span><span id="order-discount">Rs 0</span></div>
+          <div class="summary-row"><span>Payment Method</span><span id="order-payment">Cash on Delivery</span></div>
+          <div class="summary-row total"><span>Total Bill</span><span id="order-total">Rs 0</span></div>
+        </div>
+
+        <div class="status-card">
+          <h2>Order Status</h2>
+          <div class="status-list">
+            <p><strong>Prep Time:</strong> Your order will be prepared in 40 mins.</p>
+            <p><strong>Delivery Update:</strong> Order will be delivered soon.</p>
+            <p><strong>Tracking:</strong> You will receive live updates on your phone.</p>
+          </div>
+        </div>
+
+        <div class="payment-card">
+          <h2>Choose Payment Method</h2>
+          <div class="payment-options">
+            <label class="payment-option selected">
+              <input type="radio" name="payment-method" value="cod" checked>
+              <span class="method-icon"><ion-icon name="cash-outline" aria-hidden="true"></ion-icon></span>
+              <span>Cash on Delivery</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="upi">
+              <span class="method-icon"><ion-icon name="phone-portrait-outline" aria-hidden="true"></ion-icon></span>
+              <span>Pay using UPI</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="card">
+              <span class="method-icon"><ion-icon name="card-outline" aria-hidden="true"></ion-icon></span>
+              <span>Credit / Debit Card</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="netbanking">
+              <span class="method-icon"><ion-icon name="business-outline" aria-hidden="true"></ion-icon></span>
+              <span>Net Banking</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="wallet">
+              <span class="method-icon"><ion-icon name="wallet-outline" aria-hidden="true"></ion-icon></span>
+              <span>Wallets</span>
+            </label>
+          </div>
+
+          <div class="upi-app-grid" id="upi-app-grid">
+            <label class="upi-app-option">
+              <input type="radio" name="upi-app" value="PhonePe" checked>
+              <img src="https://logo.clearbit.com/phonepe.com" alt="PhonePe">
+              <span>PhonePe</span>
+            </label>
+            <label class="upi-app-option">
+              <input type="radio" name="upi-app" value="Paytm">
+              <img src="https://logo.clearbit.com/paytm.com" alt="Paytm">
+              <span>Paytm</span>
+            </label>
+            <label class="upi-app-option">
+              <input type="radio" name="upi-app" value="Google Pay">
+              <img src="https://logo.clearbit.com/pay.google.com" alt="Google Pay">
+              <span>Google Pay</span>
+            </label>
+            <label class="upi-app-option">
+              <input type="radio" name="upi-app" value="BHIM">
+              <img src="https://logo.clearbit.com/bhimupi.org.in" alt="BHIM UPI">
+              <span>BHIM UPI</span>
+            </label>
+          </div>
+
+          <p class="upi-note" id="upi-note">UPI ID: quickbite@upi</p>
+          <div class="payment-detail-panel" id="payment-detail-panel">
+            Pay at doorstep. Keep exact change ready for faster handover.
+          </div>
+          <div class="card-brands" id="card-brands" style="display:none;">
+            <span class="brand-pill">VISA</span>
+            <span class="brand-pill">Mastercard</span>
+            <span class="brand-pill">RuPay</span>
+            <span class="brand-pill">AmEx</span>
+          </div>
+          <p id="payment-message" style="font-size: var(--fs-12); color: var(--sonic-silver); margin-top: 10px;">Payment mode selected: Cash on Delivery</p>
+        </div>
+
+        <div class="actions">
+          <a href="./restaurants.html" class="btn btn-secondary has-after">
+            <span>Order Again</span>
+            <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+          </a>
+          <a href="./index.html" class="btn btn-primary has-after">
+            <span>Back to Home</span>
+            <ion-icon name="home-outline" aria-hidden="true"></ion-icon>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    const orderRaw = sessionStorage.getItem('quickbite_last_order');
+    const order = orderRaw ? JSON.parse(orderRaw) : null;
+
+    function asRupees(value) {
+      return `Rs ${Number(value || 0)}`;
+    }
+
+    function paymentLabel(method) {
+      if (method === 'upi') return 'UPI';
+      if (method === 'card') return 'Credit / Debit Card';
+      if (method === 'netbanking') return 'Net Banking';
+      if (method === 'wallet') return 'Wallets';
+      return 'Cash on Delivery';
+    }
+
+    if (order) {
+      document.getElementById('order-restaurant').textContent = order.restaurant || '-';
+      document.getElementById('order-subtotal').textContent = asRupees(order.subtotal);
+      document.getElementById('order-delivery').textContent = asRupees(order.delivery);
+      document.getElementById('order-tax').textContent = asRupees(order.tax);
+      document.getElementById('order-discount').textContent = `- ${asRupees(order.discount)}`;
+      document.getElementById('order-total').textContent = asRupees(order.total);
+      document.getElementById('order-payment').textContent = paymentLabel(order.paymentMethod);
+    }
+
+    try {
+      const savedPayment = JSON.parse(localStorage.getItem('quickbite_payment_preferences') || '{}');
+      if (savedPayment.method) {
+        const methodInput = document.querySelector(`input[name="payment-method"][value="${savedPayment.method}"]`);
+        if (methodInput) methodInput.checked = true;
+      }
+      if (savedPayment.upiApp) {
+        const appInput = document.querySelector(`input[name="upi-app"][value="${savedPayment.upiApp}"]`);
+        if (appInput) appInput.checked = true;
+      }
+    } catch (error) {
+      // ignore malformed local storage values
+    }
+
+    const paymentMessage = document.getElementById('payment-message');
+    const upiNote = document.getElementById('upi-note');
+    const upiAppGrid = document.getElementById('upi-app-grid');
+    const upiAppInputs = document.querySelectorAll('input[name="upi-app"]');
+    const paymentInputs = document.querySelectorAll('input[name="payment-method"]');
+    const paymentDetailPanel = document.getElementById('payment-detail-panel');
+    const cardBrands = document.getElementById('card-brands');
+    let selectedUpiApp = 'PhonePe';
+
+    function markSelectedLabels() {
+      document.querySelectorAll('.payment-option').forEach((label) => {
+        const input = label.querySelector('input[name="payment-method"]');
+        label.classList.toggle('selected', !!(input && input.checked));
+      });
+      document.querySelectorAll('.upi-app-option').forEach((label) => {
+        const input = label.querySelector('input[name="upi-app"]');
+        label.classList.toggle('selected', !!(input && input.checked));
+      });
+    }
+
+    upiAppInputs.forEach((input) => {
+      input.addEventListener('change', (event) => {
+        selectedUpiApp = event.target.value;
+        const upiMethod = document.querySelector('input[name="payment-method"][value="upi"]');
+        if (upiMethod && upiMethod.checked) {
+          paymentMessage.textContent = `Payment mode selected: UPI (${selectedUpiApp})`;
+          paymentDetailPanel.textContent = `Complete payment securely using ${selectedUpiApp}.`;
+        }
+        markSelectedLabels();
+      });
+    });
+
+    paymentInputs.forEach((input) => {
+      input.addEventListener('change', (event) => {
+        const method = event.target.value;
+        cardBrands.style.display = 'none';
+        if (method === 'upi') {
+          paymentMessage.textContent = `Payment mode selected: UPI (${selectedUpiApp})`;
+          upiNote.style.display = 'block';
+          upiAppGrid.style.display = 'grid';
+          paymentDetailPanel.textContent = `Complete payment securely using ${selectedUpiApp}.`;
+        } else if (method === 'card') {
+          paymentMessage.textContent = 'Payment mode selected: Credit / Debit Card';
+          upiNote.style.display = 'none';
+          upiAppGrid.style.display = 'none';
+          paymentDetailPanel.textContent = 'Card payments are protected with bank-grade encryption and OTP verification.';
+          cardBrands.style.display = 'flex';
+        } else if (method === 'netbanking') {
+          paymentMessage.textContent = 'Payment mode selected: Net Banking';
+          upiNote.style.display = 'none';
+          upiAppGrid.style.display = 'none';
+          paymentDetailPanel.textContent = 'Pay directly from your preferred bank account with secure redirection.';
+        } else if (method === 'wallet') {
+          paymentMessage.textContent = 'Payment mode selected: Wallets';
+          upiNote.style.display = 'none';
+          upiAppGrid.style.display = 'none';
+          paymentDetailPanel.textContent = 'Use your wallet balance and rewards for faster checkout.';
+        } else {
+          paymentMessage.textContent = 'Payment mode selected: Cash on Delivery';
+          upiNote.style.display = 'none';
+          upiAppGrid.style.display = 'none';
+          paymentDetailPanel.textContent = 'Pay at doorstep. Keep exact change ready for faster handover.';
+        }
+        markSelectedLabels();
+      });
+    });
+
+    markSelectedLabels();
+    const selectedMethod = document.querySelector('input[name="payment-method"]:checked');
+    if (selectedMethod) selectedMethod.dispatchEvent(new Event('change'));
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

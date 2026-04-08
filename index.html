@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 
+    - primary meta tags
+  -->
+  <title>Bite Hub- The Best Restaurants In Your Home</title>
+  <meta name="title" content="Quick Bite - The Best Restaurants In Your Home">
+  <meta name="description" content="This is a food html template made by codewithsadee">
+
+  <!-- 
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- 
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- 
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- 
+    - preload images
+  -->
+
+</head>
+
+<body>
+
+  <!-- 
+    - #PRELOADER
+  -->
+
+  <div class="loading-container" data-loading-container>
+    <div class="loading-circle"></div>
+  </div>
+
+
+
+
+
+  <!-- 
+    - #HEADER
+  -->
+
+  <header class="header" data-header>
+    <div class="container">
+
+      <a href="#" class="logo">
+        <img src="./assets/images/logo.png" width="148" height="38" alt="Quick Bite home">
+      </a>
+
+      <nav class="navbar" data-navbar>
+        <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
+          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+        </button>
+
+        <a href="#" class="logo">
+          <img src="./assets/images/logo.png" width="148" height="38" alt="Quick Bite home">
+        </a>
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <a href="./index.html" class="navbar-link" data-nav-link>Home</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#about" class="navbar-link" data-nav-link>About Us</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="./restaurants.html" class="navbar-link" data-nav-link>Restaurants</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#contacts" class="navbar-link" data-nav-link>Contacts</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#customer-service" class="navbar-link" data-nav-link>Customer Service</a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <div class="header-action">
+        <div class="brand-hover">
+          <a href="./index.html" class="brand-trigger" aria-label="User profile quick view">
+            <img src="./assets/images/profile-r.svg" width="28" height="28" alt="Profile initial R">
+          </a>
+          <div class="brand-popover" role="status" aria-live="polite">
+            <img src="./assets/images/profile-r.svg" width="48" height="48" alt="Profile initial R" class="profile-avatar">
+            <h4>User Profile</h4>
+            <div class="profile-details">
+              <p class="profile-row" data-profile-row><strong>Name:</strong> <span data-user-name>Guest User</span></p>
+              <p class="profile-row" data-profile-row><strong>Email:</strong> <span data-user-email>guest@quickbite.com</span></p>
+              <p class="profile-row" data-profile-row><strong>Phone:</strong> <span data-user-phone>+91 9999999999</span></p>
+              <p class="profile-row" data-profile-row><strong>City:</strong> <span data-user-city>Indore</span></p>
+            </div>
+            <form class="profile-login" data-login-form>
+              <label class="profile-label">Name</label>
+              <div class="profile-inputs">
+                <input type="text" name="name" placeholder="Enter your name" required data-login-name aria-label="Name">
+                <button type="submit" class="btn btn-primary">Login</button>
+              </div>
+            </form>
+            <button type="button" class="btn btn-outline logout-btn" data-logout>Logout</button>
+          </div>
+        </div>
+
+        <a href="./restaurants.html" class="btn btn-primary has-after">Order Now</a>
+      </div>
+
+      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+        <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
+      </button>
+
+      <div class="overlay" data-overlay data-nav-toggler></div>
+
+    </div>
+  </header>
+
+
+
+
+
+  <main>
+    <article>
+
+      <!-- 
+        - #HERO
+      -->
+
+      <section class="section hero has-bg-image" aria-label="home"
+        style="background-image: url('./assets/images/hero-bg.png')">
+        <div class="container">
+
+          <div class="hero-content" data-reveal="left">
+            <h1 class="h1 hero-title">The Best Restaurants In Your Home</h1>
+
+            
+
+            <a href="./restaurants.html" class="btn btn-secondary has-after">Order Now</a>
+          </div>
+
+          <figure class="hero-banner" data-reveal>
+
+            <img src="./assets/images/hero-banner.png" width="680" height="720" alt="Food delivery service" class="w-100">
+
+            <a href="./restaurant-menu.html?restaurant=Panjabi%20Rasoi&id=1" class="month-restaurant-card" aria-label="Restaurant of the Month: Panjabi Rasoi">
+              <img src="./assets/images/restaurant-1-steak.jpg" width="110" height="110" alt="Panjabi Rasoi">
+              <div class="month-restaurant-content">
+                <p class="month-restaurant-label">Restaurant of the Month</p>
+                <p class="month-restaurant-title">Panjabi Rasoi</p>
+                <div class="month-restaurant-rating" aria-label="4 out of 5 stars">
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                </div>
+              </div>
+            </a>
+
+            <img src="./assets/images/hero-shape-1.svg" width="338" height="138" alt="shape" class="shape shape-1">
+
+            <img src="./assets/images/hero-shape-2.svg" width="237" height="80" alt="shape" class="shape shape-2">
+
+          </figure>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #INSTRUCTION
+      -->
+
+      <section class="section instruction" aria-labelledby="">
+        <div class="container">
+
+          <h2 class="h2 section-title" id="instruction-label" data-reveal>How It Works</h2>
+
+          <p class="section-text" data-reveal>
+            We focus on quality service, smooth delivery, and customer satisfaction to ensure a reliable experience every time.
+          </p>
+
+          <ul class="grid-list">
+
+            <li data-reveal="left">
+              <div class="instruction-card">
+
+                <figure class="card-banner">
+                  <img src="./assets/images/instructuion-1.png" width="300" height="154" loading="lazy"
+                    alt="Select Restaurant" class="w-100">
+                </figure>
+
+                <div class="card-content">
+
+                  <h3 class="h5 card-title">
+                    <span class="span">01</span>
+                    Select Restaurant
+                  </h3>
+
+                  <p class="card-text">
+                    We offer a convenient ordering process, a wide selection of meals, and fast delivery to ensure a smooth and enjoyable experience
+                  </p>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li data-reveal>
+              <div class="instruction-card">
+
+                <figure class="card-banner">
+                  <img src="./assets/images/instructuion-2.png" width="300" height="154" loading="lazy"
+                    alt="Select menu" class="w-100">
+                </figure>
+
+                <div class="card-content">
+
+                  <h3 class="h5 card-title">
+                    <span class="span">02</span>
+                    Select menu
+                  </h3>
+
+                  <p class="card-text">
+                    Our platform is designed for efficiency, stability, and convenience, making the entire process simple and hassle-free
+                  </p>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li data-reveal="right">
+              <div class="instruction-card">
+
+                <figure class="card-banner">
+                  <img src="./assets/images/instructuion-3.png" width="300" height="154" loading="lazy"
+                    alt="Wait for delivery" class="w-100">
+                </figure>
+
+                <div class="card-content">
+
+                  <h3 class="h5 card-title">
+                    <span class="span">03</span>
+                    Wait for delivery
+                  </h3>
+
+                  <p class="card-text">
+                    We ensure fast delivery, consistent quality, and reliable service so you can enjoy your meals without worry
+                  </p>
+
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #TOP RESTAURANT
+      -->
+
+      <section class="section top-restaurant" id="restaurants" aria-labelledby="top-restaurent-label">
+        <div class="container">
+
+          <ul class="grid-list">
+
+            <li data-reveal="left">
+              <h2 class="h2 section-title" id="top-restaurent-label">
+                Best Restaurants in Your City
+              </h2>
+
+              <p class="section-text">
+                We focus on quality service and efficient operations to deliver a dependable experience.
+            </li>
+
+            <li data-reveal="right">
+              <div class="restaurant-card">
+
+                <div class="card-icon restaurant-icon-1">
+                  <img src="./assets/images/restaurant-1-steak.jpg" width="100" height="100" loading="lazy"
+                    alt="Panjabi Rasoi" class="w-100">
+                </div>
+
+                <h3 class="h5 card-title">Panjabi Rasoi</h3>
+
+                <div class="rating-wrapper">
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                </div>
+
+                <div class="card-meta-wrapper">
+                  <a href="#" class="card-meta">seafood</a>
+                  <a href="#" class="card-meta">premimum</a>
+                </div>
+
+                <p class="card-text">
+                  Traditional Punjabi favorites with buttery gravies, tandoori breads, and smoky kebabs.
+                </p>
+
+              </div>
+            </li>
+
+            <li data-reveal="left">
+              <div class="restaurant-card">
+
+                <div class="card-icon restaurant-icon-2">
+                  <img src="./assets/images/restaurant-2-bistro.jpg" width="100" height="100" loading="lazy" alt="Maharaja Darbar"
+                    class="w-100">
+                </div>
+
+                <h3 class="h5 card-title">Maharaja Darbar</h3>
+
+                <div class="rating-wrapper">
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                </div>
+
+                <div class="card-meta-wrapper">
+                  <a href="#" class="card-meta">Fine Dining</a>
+                  <a href="#" class="card-meta">Gourmet</a>
+                </div>
+
+                <p class="card-text">
+                  Royal Indian dining with rich curries, kebabs, and festive thali-style specials.
+                </p>
+
+              </div>
+            </li>
+
+            <li data-reveal="right">
+              <div class="restaurant-card">
+
+                <div class="card-icon restaurant-icon-3">
+                  <img src="./assets/images/restaurant-3-healthy.jpg" width="100" height="100" loading="lazy" alt="Sattvik Bhoj"
+                    class="w-100">
+                </div>
+
+                <h3 class="h5 card-title">Sattvik Bhoj</h3>
+
+                <div class="rating-wrapper">
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                </div>
+
+                <div class="card-meta-wrapper">
+                  <a href="#" class="card-meta">Health</a>
+                  <a href="#" class="card-meta">Organic</a>
+                </div>
+
+                <p class="card-text">
+                  Pure vegetarian sattvik meals with fresh ingredients and balanced homestyle flavors.
+                </p>
+
+              </div>
+            </li>
+
+          </ul>
+
+          <a href="./restaurants.html" class="btn btn-secondary has-after">
+            <span class="span">See All</span>
+
+            <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+          </a>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #CTA
+      -->
+
+      <section class="section cta has-bg-image" id="about" aria-labelledby="cta-label"
+        style="background-image: url('./assets/images/hero-bg.png')">
+        <div class="container">
+
+          <figure class="cta-banner" data-reveal="left">
+            <img src="./assets/images/cta-banner.png" width="680" height="704" loading="lazy" alt="cta banner"
+              class="w-100">
+          </figure>
+
+          <div class="cta-content" data-reveal="right">
+
+            <h2 class="h3 section-title" id="cta-label">
+              Food from your favorite restaurants to your table
+            </h2>
+
+            <p class="section-text">
+              Enjoy delicious meals from your favorite restaurants delivered straight to your door. We ensure fast, reliable service with fresh food every time.
+            </p>
+
+            <a href="./restaurants.html" class="btn btn-primary has-after">Order Now</a>
+
+          </div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #STATS
+      -->
+
+      <section class="stats" aria-label="statistics" data-reveal>
+        <div class="container">
+
+          <ul class="grid-list">
+
+            <li>
+              <h2 class="h3 section-title">Service shows good taste.</h2>
+            </li>
+
+            <li class="stats-item">
+              <span class="span">976</span>
+
+              <p class="stats-text">
+                Satisfied <br>
+                Customer
+              </p>
+            </li>
+
+            <li class="stats-item">
+           
+
+              <p class="stats-text">
+                Best <br>
+                Restaurants
+              </p>
+            </li>
+
+            <li class="stats-item">
+              <span class="span">1K+</span>
+
+              <p class="stats-text">
+                Food <br>
+                Delivered
+              </p>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+ 
+
+
+
+
+      <!-- 
+        - #TESTIMONIALS
+      -->
+
+      <section class="section testi" id="customer-service" aria-labelledby="testi-label">
+        <div class="container">
+
+          <div class="testi-content" data-reveal="left">
+
+            <h2 class="h2 section-title" id="testi-label">What customers say about us</h2>
+
+            <blockquote class="testi-text" id="home-top-review-text">
+              The high Quality of the food and the excellent customer service make it a top choice for food delivery. I highly recommend it to anyone looking for a reliable and delicious dining experience.
+            </blockquote>
+
+            <div class="wrapper">
+              <img src="./assets/images/testi-avatar.jpg" width="70" height="70" loading="lazy" alt="Thomas Adamson"
+                class="author-img">
+
+              <div>
+                <p class="author-title" id="home-top-review-author">Thomas Adamson</p>
+
+                <div class="rating-wrapper" id="home-top-review-rating">
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  <ion-icon name="star" aria-hidden="true"></ion-icon>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <figure class="testi-banner" data-reveal="right">
+            <img src="./assets/images/testimonial-banner.png" width="680" height="588" alt="testimonial banner"
+              class="w-100">
+          </figure>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #PARTNERSHIP
+      -->
+
+      <section class="section partnership" aria-label="partnership">
+        <div class="container">
+
+          <h2 class="h2 section-title" data-reveal>Want to Join Partnership?</h2>
+
+          <ul class="grid-list">
+
+            <li data-reveal="left">
+              <div class="partnership-card">
+
+                <figure class="card-banner img-holder" style="--width: 640; --height: 402;">
+                  <img src="./assets/images/partner-1.jpg" width="640" height="402" loading="lazy" alt="Join Courier"
+                    class="img-cover">
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h5 card-title">Join Courier</h3>
+
+                  <button type="button" class="btn btn-primary has-after" data-modal="courier-modal">
+                    <span class="span">Learn More</span>
+
+                    <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                  </button>
+                </div>
+
+              </div>
+            </li>
+
+            <li data-reveal="right">
+              <div class="partnership-card">
+
+                <figure class="card-banner img-holder" style="--width: 640; --height: 402;">
+                  <img src="./assets/images/partner-2.jpg" width="640" height="402" loading="lazy" alt="Join Merchant"
+                    class="img-cover">
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h5 card-title">Join Merchant</h3>
+
+                  <button type="button" class="btn btn-primary has-after" data-modal="merchant-modal">
+                    <span class="span">Learn More</span>
+
+                    <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                  </button>
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+      <!-- Courier Modal -->
+      <div class="modal-overlay" id="courier-modal" data-modal-id="courier-modal">
+        <div class="modal-content">
+          <button class="modal-close" aria-label="close modal">
+            <ion-icon name="close" aria-hidden="true"></ion-icon>
+          </button>
+
+          <div class="modal-header">
+            <h2 class="modal-title">Join Our Courier Network</h2>
+            <p class="modal-subtitle">Earn flexible income by delivering food to hungry customers</p>
+          </div>
+
+          <form class="partnership-form" id="courier-form">
+            <div class="form-group">
+              <label for="courier-name">Full Name *</label>
+              <input type="text" id="courier-name" name="name" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="courier-email">Email Address *</label>
+                <input type="email" id="courier-email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label for="courier-phone">Phone Number *</label>
+                <input type="tel" id="courier-phone" name="phone" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="courier-city">City *</label>
+                <input type="text" id="courier-city" name="city" required>
+              </div>
+              <div class="form-group">
+                <label for="courier-vehicle">Vehicle Type *</label>
+                <select id="courier-vehicle" name="vehicle" required>
+                  <option value="">Select Vehicle</option>
+                  <option value="bicycle">Bicycle</option>
+                  <option value="scooter">Scooter</option>
+                  <option value="motorcycle">Motorcycle</option>
+                  <option value="car">Car</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="courier-experience">Delivery Experience *</label>
+              <select id="courier-experience" name="experience" required>
+                <option value="">Select Experience</option>
+                <option value="none">No Experience</option>
+                <option value="less-1-year">Less than 1 Year</option>
+                <option value="1-3-years">1-3 Years</option>
+                <option value="3-plus-years">3+ Years</option>
+              </select>
+            </div>
+
+            <div class="form-group checkbox">
+              <input type="checkbox" id="courier-terms" name="terms" required>
+              <label for="courier-terms">I agree to the Terms & Conditions</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary has-after" style="width: 100%;">
+              <span>Submit Application</span>
+              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Merchant Modal -->
+      <div class="modal-overlay" id="merchant-modal" data-modal-id="merchant-modal">
+        <div class="modal-content">
+          <button class="modal-close" aria-label="close modal">
+            <ion-icon name="close" aria-hidden="true"></ion-icon>
+          </button>
+
+          <div class="modal-header">
+            <h2 class="modal-title">Partner Your Restaurant With Us</h2>
+            <p class="modal-subtitle">Grow your business and reach thousands of customers</p>
+          </div>
+
+          <form class="partnership-form" id="merchant-form">
+            <div class="form-group">
+              <label for="merchant-restaurant">Restaurant Name *</label>
+              <input type="text" id="merchant-restaurant" name="restaurant" required>
+            </div>
+
+            <div class="form-group">
+              <label for="merchant-owner">Owner Name *</label>
+              <input type="text" id="merchant-owner" name="owner" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="merchant-email">Email Address *</label>
+                <input type="email" id="merchant-email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label for="merchant-phone">Phone Number *</label>
+                <input type="tel" id="merchant-phone" name="phone" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="merchant-city">City *</label>
+                <input type="text" id="merchant-city" name="city" required>
+              </div>
+              <div class="form-group">
+                <label for="merchant-cuisine">Cuisine Type *</label>
+                <select id="merchant-cuisine" name="cuisine" required>
+                  <option value="">Select Cuisine</option>
+                  <option value="italian">Italian</option>
+                  <option value="chinese">Chinese</option>
+                  <option value="indian">Indian</option>
+                  <option value="mexican">Mexican</option>
+                  <option value="american">American</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="merchant-since">Operating Since *</label>
+                <input type="number" id="merchant-since" name="since" placeholder="Year" min="1980" max="2026" required>
+              </div>
+              <div class="form-group">
+                <label for="merchant-outlets">Number of Outlets *</label>
+                <input type="number" id="merchant-outlets" name="outlets" placeholder="e.g., 1" min="1" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="merchant-address">Restaurant Address *</label>
+              <textarea id="merchant-address" name="address" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group checkbox">
+              <input type="checkbox" id="merchant-terms" name="terms" required>
+              <label for="merchant-terms">I agree to the Terms & Conditions</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary has-after" style="width: 100%;">
+              <span>Submit Application</span>
+              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+            </button>
+          </form>
+        </div>
+      </div>
+
+
+
+
+
+<!-- 
+  - #FEATURES
+-->
+
+      <section class="section features" aria-label="features">
+        <div class="container">
+
+          <h2 class="h2 section-title" data-reveal>Why Choose Bite Hub?</h2>
+
+          <ul class="grid-list features-list">
+
+            <li data-reveal="left">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <ion-icon name="flash" aria-hidden="true"></ion-icon>
+                </div>
+                <h3 class="h5 card-title">Fast Delivery</h3>
+                <p class="card-text">
+                  Get your food delivered in 30-45 minutes or less with our dedicated courier team
+                </p>
+              </div>
+            </li>
+
+            <li data-reveal>
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <ion-icon name="shield-checkmark" aria-hidden="true"></ion-icon>
+                </div>
+                <h3 class="h5 card-title">Quality Assured</h3>
+                <p class="card-text">
+                  Every meal is prepared fresh and packaged carefully to maintain quality
+                </p>
+              </div>
+            </li>
+
+            <li data-reveal="right">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <ion-icon name="wallet" aria-hidden="true"></ion-icon>
+                </div>
+                <h3 class="h5 card-title">Best Prices</h3>
+                <p class="card-text">
+                  Competitive pricing with regular discounts and exclusive offers for loyal customers
+                </p>
+              </div>
+            </li>
+
+            <li data-reveal="left">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <ion-icon name="call" aria-hidden="true"></ion-icon>
+                </div>
+                <h3 class="h5 card-title">24/7 Support</h3>
+                <p class="card-text">
+                  Our customer service team is always available to help with your orders
+                </p>
+              </div>
+            </li>
+
+            <li data-reveal>
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <ion-icon name="location" aria-hidden="true"></ion-icon>
+                </div>
+                <h3 class="h5 card-title">Wide Coverage</h3>
+                <p class="card-text">
+                  Serving multiple areas in Indore with expanding delivery zones
+                </p>
+              </div>
+            </li>
+
+            <li data-reveal="right">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <ion-icon name="lock-closed" aria-hidden="true"></ion-icon>
+                </div>
+                <h3 class="h5 card-title">Secure Payment</h3>
+                <p class="card-text">
+                  Safe and encrypted transactions with multiple payment options available
+                </p>
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+      <section class="section cta-section" aria-label="special offer">
+        <div class="container">
+
+          <div class="cta-banner-box">
+            <span class="cta-badge">🎉 EXCLUSIVE OFFER</span>
+            
+            <h2 class="cta-title">Limited Time Offer</h2>
+            
+            <p class="cta-subtitle">
+              Enjoy <span class="discount-percent">30% OFF</span> on your first order today
+            </p>
+            
+            <div class="promo-section">
+              <p class="promo-label">Use promo code:</p>
+              <div class="promo-code-box">
+                <span class="promo-code">QUICKBITE30</span>
+                <button class="copy-btn" aria-label="copy code">
+                  <ion-icon name="copy" aria-hidden="true"></ion-icon>
+                </button>
+              </div>
+            </div>
+            
+            <p class="offer-terms">Valid for new users only • Min order ₹199 • Expires soon</p>
+            
+            <a href="./restaurants.html" class="btn btn-cta has-after">
+              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+              <span class="span">Order Now</span>
+            </a>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 
+        - #NEWSLETTER
+      -->
+
+      <section class="section newsletter" aria-label="newsletter">
+        <div class="container">
+          <div class="cta-banner-box">
+            <span class="cta-badge">⭐ MEMBER EXCLUSIVE</span>
+            
+            <h2 class="cta-title">Elevate Your Dining Experience with Premium Membership</h2>
+            
+            <p class="cta-subtitle">
+              Unlock <span class="discount-percent">30% Discounts</span> and VIP dining privileges
+            </p>
+
+            <form class="newsletter-form-modern" id="newsletter-form" aria-label="newsletter signup">
+              <div class="form-group">
+                <input type="email" name="email" placeholder="Enter your email address" required class="email-input-modern">
+                <button type="submit" class="btn btn-cta has-after" aria-label="subscribe to newsletter">
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                  <span class="span">Join Now</span>
+                </button>
+              </div>
+            </form>
+
+            <p class="offer-terms">Trusted by 10,000+ members • Privacy protected • Cancel anytime</p>
+
+            <div class="newsletter-benefits-modern">
+              <div class="benefit-item">
+                <ion-icon name="gift" aria-hidden="true"></ion-icon>
+                <span>Exclusive Member Discounts</span>
+              </div>
+              <div class="benefit-item">
+                <ion-icon name="star" aria-hidden="true"></ion-icon>
+                <span>Early Restaurant Access</span>
+              </div>
+              <div class="benefit-item">
+                <ion-icon name="flash" aria-hidden="true"></ion-icon>
+                <span>Curated Dining Updates</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Newsletter Success Modal -->
+      <div class="modal-overlay" id="newsletter-success-modal">
+        <div class="modal-content success-modal">
+          <div class="success-icon">
+            <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
+          </div>
+          
+          <h2 class="modal-title" style="text-align: center;">Welcome to Bite Hub Premium!</h2>
+          <p class="modal-subtitle" style="text-align: center; margin-block: 15px 0;">You have successfully joined our exclusive membership program</p>
+          
+          <div class="success-details">
+            <p>✓ 30% discount on all orders</p>
+            <p>✓ Early access to new restaurants</p>
+            <p>✓ Free delivery on selected items</p>
+            <p>✓ Exclusive weekly deals</p>
+          </div>
+          
+          <button type="button" class="btn btn-primary has-after" style="width: 100%; margin-block-start: 20px;" onclick="document.getElementById('newsletter-success-modal').classList.remove('active'); document.body.style.overflow = 'auto';">
+            <span>Continue Shopping</span>
+            <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+
+
+
+
+  <!-- 
+    - #FOOTER
+  -->
+
+  <footer class="footer" id="contacts">
+    <div class="container">
+
+      <div class="section footer-top grid-list">
+
+        <div class="footer-brand">
+
+          <a href="#" class="logo">
+            <img src="./assets/images/logo.png" width="149" height="38" alt="Quick Bite home">
+          </a>
+
+          <h2 class="h2 section-title">The Best Food on Your Table</h2>
+
+          <p class="section-text">
+            Experience fast, reliable food delivery from the best restaurants in your city. We connect you with quality dining options and ensure every meal arrives fresh and on time.
+          </p>
+
+        </div>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="footer-list-title h5">Menu</p>
+
+          <li>
+            <a href="#" class="footer-link">
+              <span class="span">Home</span>
+
+              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="footer-link">
+              <span class="span">About Us</span>
+
+              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="footer-link">
+              <span class="span">Restaurants</span>
+
+              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="footer-link">
+              <span class="span">Contacts</span>
+
+              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="footer-list-title h5">Contacts</p>
+          </li>
+
+          <li>
+            <address class="address">
+              <ion-icon name="location" aria-hidden="true"></ion-icon>
+
+              <span class="span">Indore</span>
+            </address>
+          </li>
+
+          <li>
+            <a href="mailto:quickbite12@gmail.com" class="footer-link">
+              <ion-icon name="mail" aria-hidden="true"></ion-icon>
+
+              <span class="span">quickbite12@gmail.com</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="tel:+919999999999" class="footer-link">
+              <ion-icon name="call" aria-hidden="true"></ion-icon>
+
+              <span class="span">+91 9999999999</span>
+            </a>
+          </li>
+
+          <li>
+            <ul class="social-list">
+
+              <li>
+                <a href="#" class="social-link">
+                  <ion-icon name="logo-facebook"></ion-icon>
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="social-link">
+                  <ion-icon name="logo-instagram"></ion-icon>
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="social-link">
+                  <ion-icon name="logo-twitter"></ion-icon>
+                </a>
+              </li>
+
+            </ul>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <p class="copyright">
+          Copyright 2022 codewithsadee. All rights reserved.
+        </p>
+
+      </div>
+
+    </div>
+  </footer>
+
+
+
+
+
+  <!-- 
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+
+  <!-- 
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    (function loadTopRatedReview() {
+      const textEl = document.getElementById('home-top-review-text');
+      const authorEl = document.getElementById('home-top-review-author');
+      const ratingEl = document.getElementById('home-top-review-rating');
+      if (!textEl || !authorEl || !ratingEl) return;
+
+      const allReviews = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || !key.startsWith('quickbite_reviews_')) continue;
+        try {
+          const reviews = JSON.parse(localStorage.getItem(key) || '[]');
+          reviews.forEach((review) => {
+            allReviews.push({
+              name: review.name || 'Customer',
+              comment: review.comment || '',
+              rating: Number(review.rating) || 0
+            });
+          });
+        } catch (error) {
+          // ignore malformed records
+        }
+      }
+
+      if (allReviews.length === 0) return;
+
+      allReviews.sort((a, b) => b.rating - a.rating);
+      const topReview = allReviews[0];
+      if (!topReview || !topReview.comment) return;
+
+      textEl.textContent = topReview.comment;
+      authorEl.textContent = topReview.name;
+
+      const stars = Math.max(1, Math.min(5, topReview.rating));
+      let ratingHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        ratingHtml += `<ion-icon name="${i <= stars ? 'star' : 'star-outline'}" aria-hidden="true"></ion-icon>`;
+      }
+      ratingEl.innerHTML = ratingHtml;
+    })();
+  </script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

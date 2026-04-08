@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>All Restaurants - Quick Bite</title>
+  <meta name="title" content="All Restaurants - Quick Bite">
+  <meta name="description" content="Browse and order from our collection of premium restaurants">
+
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="loading-container" data-loading-container>
+    <div class="loading-circle"></div>
+  </div>
+
+  <header class="header" data-header>
+    <div class="container">
+
+      <a href="./index.html" class="logo">
+        <img src="./assets/images/logo.png" width="148" height="38" alt="Quick Bite home">
+      </a>
+
+      <nav class="navbar" data-navbar>
+        <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
+          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+        </button>
+
+        <a href="./index.html" class="logo">
+          <img src="./assets/images/logo.png" width="148" height="38" alt="Quick Bite home">
+        </a>
+
+        <ul class="navbar-list">
+          <li class="navbar-item">
+            <a href="./index.html" class="navbar-link" data-nav-link>Home</a>
+          </li>
+          <li class="navbar-item">
+            <a href="./index.html#about" class="navbar-link" data-nav-link>About Us</a>
+          </li>
+          <li class="navbar-item">
+            <a href="./restaurants.html" class="navbar-link" data-nav-link>Restaurants</a>
+          </li>
+          <li class="navbar-item">
+            <a href="./index.html#contacts" class="navbar-link" data-nav-link>Contacts</a>
+          </li>
+          <li class="navbar-item">
+            <a href="./index.html#customer-service" class="navbar-link" data-nav-link>Customer Service</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-action">
+        <div class="brand-hover">
+          <a href="./index.html" class="brand-trigger" aria-label="User profile quick view">
+            <img src="./assets/images/profile-r.svg" width="28" height="28" alt="Profile initial R">
+          </a>
+          <div class="brand-popover" role="status" aria-live="polite">
+            <img src="./assets/images/profile-r.svg" width="48" height="48" alt="Profile initial R" class="profile-avatar">
+            <h4>User Profile</h4>
+            <div class="profile-details">
+              <p class="profile-row" data-profile-row><strong>Name:</strong> <span data-user-name>Guest User</span></p>
+              <p class="profile-row" data-profile-row><strong>Email:</strong> <span data-user-email>guest@quickbite.com</span></p>
+              <p class="profile-row" data-profile-row><strong>Phone:</strong> <span data-user-phone>+91 9999999999</span></p>
+              <p class="profile-row" data-profile-row><strong>City:</strong> <span data-user-city>Indore</span></p>
+            </div>
+            <form class="profile-login" data-login-form>
+              <label class="profile-label">Name</label>
+              <div class="profile-inputs">
+                <input type="text" name="name" placeholder="Enter your name" required data-login-name aria-label="Name">
+                <button type="submit" class="btn btn-primary">Login</button>
+              </div>
+            </form>
+            <button type="button" class="btn btn-outline logout-btn" data-logout>Logout</button>
+          </div>
+        </div>
+        <a href="./restaurants.html" class="btn btn-primary has-after">Order Now</a>
+      </div>
+
+      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+        <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
+      </button>
+
+      <div class="overlay" data-overlay data-nav-toggler></div>
+
+    </div>
+  </header>
+
+  <main>
+    <article>
+
+      <section class="section hero has-bg-image" aria-label="restaurants page" style="background-image: url('./assets/images/hero-bg.png')">
+        <div class="container">
+
+          <div class="hero-content" data-reveal="left">
+            <h1 class="h1 hero-title">All Premium Restaurants</h1>
+            <p class="hero-text">Discover curated selection of the finest dining restaurants with diverse cuisines, premium quality, and exceptional service</p>
+            <a href="#restaurants" class="btn btn-secondary has-after">Browse Now</a>
+          </div>
+
+          <figure class="hero-banner" data-reveal>
+            <img src="./assets/images/cta-banner.png" width="680" height="720" alt="All Restaurants" class="w-100">
+          </figure>
+
+        </div>
+      </section>
+
+      <section class="section top-restaurant" id="restaurants" aria-labelledby="restaurants-label">
+        <div class="container">
+
+          <div class="restaurant-header">
+            <h2 class="h2 section-title" id="restaurants-label">12 Premium Restaurants</h2>
+            <p class="section-text">Explore our handpicked collection of top-rated restaurants offering diverse cuisines and exceptional dining experiences</p>
+            <div class="restaurant-filters">
+              <label class="veg-toggle" for="veg-only-toggle">
+                <input type="checkbox" id="veg-only-toggle" aria-label="Show veg restaurants only">
+                Veg Only Restaurants
+              </label>
+            </div>
+          </div>
+
+          <ul class="restaurants-grid">
+
+            <li data-reveal="left" data-food-type="non-veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-1">
+                  <img src="./assets/images/restaurant-1-steak.jpg" alt="Panjabi Rasoi" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Panjabi Rasoi</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Traditional Punjabi favorites with buttery gravies, tandoori breads, and smoky kebabs.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">30 mins</span>
+                  <span class="delivery-fee">Free Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Samudra%20Darshan&id=1" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal data-food-type="non-veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-2">
+                  <img src="./assets/images/restaurant-2-bistro.jpg" alt="Maharaja Darbar" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Maharaja Darbar</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Royal Indian dining with rich curries, kebabs, and festive thali-style specials.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">35 mins</span>
+                  <span class="delivery-fee">Rs 249 Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Maharaja%27s%20Banquet&id=2" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal="right" data-food-type="veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-3">
+                  <img src="./assets/images/restaurant-3-healthy.jpg" alt="Sattvik Bhoj" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Sattvik Bhoj</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Pure vegetarian sattvik meals with fresh ingredients and balanced homestyle flavors.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">25 mins</span>
+                  <span class="delivery-fee">Free Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Shuddh%20Ahar&id=3" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal data-food-type="non-veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-4">
+                  <img src="./assets/images/restaurant-4-pizza.avif" alt="Tandoori Ghar" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Tandoori Ghar</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Clay-oven tandoori dishes, smoky grills, and freshly baked Indian breads.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">40 mins</span>
+                  <span class="delivery-fee">Rs 165 Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Roma%20Kitchen&id=4" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal="left" data-food-type="non-veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-5">
+                  <img src="./assets/images/restaurant-5-chinese.jpg" alt="Masala Junction" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Masala Junction</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Spicy Indian street food, chaat favorites, and comfort curries packed with masala.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">28 mins</span>
+                  <span class="delivery-fee">Free Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Dragon%20Bazaar&id=5" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal="right" data-food-type="non-veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-6">
+                  <img src="./assets/images/restaurant-6-indian.jpg" alt="Desi Zaika" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Desi Zaika</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Desi-style rich gravies, handi specials, and classic biryani with bold Indian taste.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">32 mins</span>
+                  <span class="delivery-fee">Rs 249 Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Spice%20Route&id=6" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal data-food-type="non-veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-7">
+                  <img src="./assets/images/restaurant-7-sushi.jpg" alt="Nawabi Kitchen" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Nawabi Kitchen</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Nawabi biryanis and kebabs inspired by royal Lucknowi cooking traditions.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">33 mins</span>
+                  <span class="delivery-fee">Rs 331 Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Tokyo%20Dreams&id=7" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal="left" data-food-type="veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-8">
+                  <img src="./assets/images/restaurant-8-tacos.jpg" alt="Annapurna Bhavan" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Annapurna Bhavan</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Pure vegetarian Indian meals, dosas, thalis, and wholesome family-style comfort food.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">22 mins</span>
+                  <span class="delivery-fee">Free Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Fiesta%20Kitchen&id=8" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal="right" data-food-type="non-veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-9">
+                  <img src="./assets/images/restaurant-9-burger.jpg" alt="Roti Mahal" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Roti Mahal</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Soft rotis, rolls, and quick Indian bites made for everyday cravings.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">20 mins</span>
+                  <span class="delivery-fee">Free Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Roti%20House&id=9" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal data-food-type="veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-10">
+                  <img src="./assets/images/restaurant-10-pho.jpg" alt="Ghar Ka Swad" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Ghar Ka Swad</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Ghar-style Indian lunch and dinner combos with simple, comforting home flavors.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">26 mins</span>
+                  <span class="delivery-fee">Free Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Hanoi%20Express&id=10" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal="left" data-food-type="non-veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-11">
+                  <img src="./assets/images/restaurant-11-grill.jpg" alt="Tawa Tandoor" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Tawa Tandoor</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Tandoor and grill specialties with smoky marinades and juicy kebab platters.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">35 mins</span>
+                  <span class="delivery-fee">Rs 165 Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Tawa%20Tandoor&id=11" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+            <li data-reveal="right" data-food-type="non-veg">
+              <div class="restaurant-card">
+                <div class="card-icon restaurant-icon-12">
+                  <img src="./assets/images/restaurant-12-pasta.jpg" alt="Biryani Baithak" class="w-100">
+                </div>
+                <div class="restaurant-card-content">
+                  <h3 class="h5 card-title">Biryani Baithak</h3>
+                  <div class="rating-wrapper">
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star" aria-hidden="true"></ion-icon>
+                    <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <p class="card-text">Fragrant biryani varieties and festive Indian meals for hearty appetites.</p>
+                </div>
+                <div class="restaurant-footer">
+                  <span class="delivery-time">38 mins</span>
+                  <span class="delivery-fee">Rs 249 Delivery</span>
+                </div>
+                <a href="./restaurant-menu.html?restaurant=Pasta%20Lagaan&id=12" class="btn btn-secondary has-after">
+                  <span>View Menu</span>
+                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container">
+
+      <div class="section footer-top grid-list">
+
+        <div class="footer-brand">
+
+          <a href="./index.html" class="logo">
+            <img src="./assets/images/logo.png" width="149" height="38" alt="Quick Bite home">
+          </a>
+
+          <p class="footer-text">
+            Our mission is to make food ordering convenient, reliable, and enjoyable for everyone.
+          </p>
+
+          <a href="./index.html" class="footer-link">Back to Home</a>
+
+        </div>
+
+        <div class="footer-list">
+
+          <p class="footer-list-title">Quick links</p>
+
+          <ul>
+
+            <li>
+              <a href="./restaurants.html" class="footer-link">Order Now</a>
+            </li>
+
+            <li>
+              <a href="./index.html#about" class="footer-link">About Us</a>
+            </li>
+
+            <li>
+              <a href="./restaurants.html" class="footer-link">Restaurants</a>
+            </li>
+
+            <li>
+              <a href="./index.html#contacts" class="footer-link">Contacts</a>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-list">
+
+          <p class="footer-list-title">Contact us</p>
+
+          <ul>
+
+            <li>
+              <a href="tel:+1234567890" class="footer-link">+91 9999999999</a>
+            </li>
+
+            <li>
+              <a href="mailto:support@quickbite.com" class="footer-link">quickbite12@gmail.com</a>
+            </li>
+
+            <li>
+              <p class="footer-text">Indore</p>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-list">
+
+          <p class="footer-list-title">Follow us</p>
+
+          <ul class="social-list">
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-facebook"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-twitter"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-instagram"></ion-icon>
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <p class="copyright">
+          &copy; 2025 Quick Bite. All rights reserved.
+        </p>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="./assets/js/script.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    (function setupVegOnlyToggle() {
+      const toggle = document.getElementById('veg-only-toggle');
+      const cards = document.querySelectorAll('.restaurants-grid > li[data-food-type]');
+      const title = document.getElementById('restaurants-label');
+      if (!toggle || cards.length === 0 || !title) return;
+
+      const baseTitle = 'Premium Restaurants';
+
+      function applyFilter() {
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const isVeg = card.dataset.foodType === 'veg';
+          const shouldShow = toggle.checked ? isVeg : true;
+          card.style.display = shouldShow ? '' : 'none';
+          if (shouldShow) visibleCount++;
+        });
+        title.textContent = `${visibleCount} ${toggle.checked ? 'Veg ' : ''}${baseTitle}`;
+      }
+
+      toggle.addEventListener('change', applyFilter);
+      applyFilter();
+    })();
+  </script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

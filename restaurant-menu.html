@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Restaurant Menu - Quick Bite</title>
+  <meta name="title" content="Restaurant Menu -Quick Bite">
+  <meta name="description" content="Browse and order from restaurant menu">
+
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Professional Menu Styling */
+    .header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+}
+    .restaurant-menu-hero {
+      background: linear-gradient(135deg, hsl(208, 85%, 55%) 0%, hsl(20, 85%, 62%) 100%);
+      padding-block: 40px;
+      color: var(--white);
+    }
+
+    .restaurant-menu-hero .container {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .restaurant-banner {
+      width: 190px;
+      height: 190px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(4px);
+      flex-shrink: 0;
+    }
+
+    .restaurant-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      transition: transform var(--transition-1);
+    }
+
+    .restaurant-banner:hover img {
+      transform: scale(1.1);
+    }
+
+    .restaurant-hero-content {
+      flex: 1;
+      color: var(--white);
+    }
+
+    .restaurant-hero-content h1 {
+      color: var(--white);
+      font-size: clamp(2.8rem, 3.2vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.05;
+      margin-block-end: 12px;
+      text-wrap: balance;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      max-width: 100%;
+    }
+
+    .restaurant-meta-info {
+      display: flex;
+      gap: 24px;
+      margin-block: 16px 24px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--fs-11);
+    }
+
+    .meta-item ion-icon {
+      font-size: 1.4rem;
+    }
+
+    .restaurant-hero-content p {
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.6;
+      max-width: 500px;
+    }
+
+    /* Menu Layout */
+    .menu-wrapper {
+      display: grid;
+      grid-template-columns: 280px 1fr 300px;
+      gap: 24px;
+      padding-block: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Category Sidebar */
+    .menu-categories-sidebar {
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .menu-categories-sidebar h3 {
+      padding: 16px;
+      background-color: hsl(210, 20%, 98%);
+      font-size: var(--fs-10);
+      color: var(--jet);
+      border-bottom: 1px solid hsl(210, 16%, 94%);
+    }
+
+    .category-list {
+      list-style: none;
+      padding: 8px;
+    }
+
+    .category-item {
+      margin-block-end: 4px;
+    }
+
+    .category-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      background: transparent;
+      border: none;
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition-1);
+      font-size: var(--fs-11);
+      font-weight: 500;
+      color: var(--sonic-silver);
+    }
+
+    .category-btn:hover {
+      background-color: hsl(210, 16%, 96%);
+      color: var(--jet);
+    }
+
+    .category-btn.active {
+      background-color: hsl(208, 88%, 96%);
+      border-left-color: var(--accent-blue);
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    /* Menu Items Section */
+    .menu-items-main {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .menu-category-section {
+      border-bottom: 1px solid hsl(210, 16%, 94%);
+    }
+
+    .menu-category-section:last-child {
+      border-bottom: none;
+    }
+
+    .category-header {
+      padding: 24px;
+      background-color: hsl(210, 20%, 98%);
+      sticky: 0;
+      top: 0;
+      z-index: 10;
+    }
+
+    .category-header h2 {
+      font-size: var(--fs-9);
+      color: var(--jet);
+      margin: 0;
+    }
+
+    .menu-items-list {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      transition: var(--transition-1);
+      border: 1px solid hsl(210, 16%, 92%);
+      background: var(--white);
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      height: 100%;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-4px);
+      border-color: hsl(208, 85%, 72%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .item-details {
+      padding: 12px 14px 0;
+    }
+
+    .item-details h3 {
+      font-size: var(--fs-11);
+      color: var(--jet);
+      margin-block-end: 6px;
+      font-weight: 600;
+    }
+
+    .item-description {
+      font-size: var(--fs-12);
+      color: var(--sonic-silver);
+      line-height: 1.4;
+      margin-block-end: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .item-meta {
+      display: flex;
+      gap: 16px;
+      font-size: var(--fs-11);
+      color: var(--sonic-silver);
+      align-items: center;
+    }
+
+    .item-image {
+      width: 100%;
+      height: 165px;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: hsl(210, 16%, 96%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-image a {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: var(--white);
+      padding: 6px;
+    }
+
+    .item-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px 14px;
+      margin-top: auto;
+    }
+
+    .item-price {
+      font-size: var(--fs-10);
+      font-weight: 600;
+      color: var(--jet);
+    }
+
+    .add-to-cart-btn {
+      padding: 8px 12px;
+      background-color: var(--accent-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-size: var(--fs-12);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-1);
+      white-space: nowrap;
+      width: auto;
+      min-width: 86px;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: hsl(208, 88%, 48%);
+      transform: translateY(-2px);
+    }
+
+    /* Cart Sidebar */
+    .cart-sidebar-sticky {
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .cart-sidebar-header {
+      padding: 16px;
+      background-color: var(--accent-blue);
+      color: var(--white);
+      font-weight: 600;
+      font-size: var(--fs-10);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-items-list {
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 8px;
+      border-bottom: 1px solid hsl(210, 16%, 94%);
+      font-size: var(--fs-11);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-name {
+      flex: 1;
+      color: var(--jet);
+      font-weight: 500;
+    }
+
+    .cart-item-qty {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin: 0 8px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid hsl(210, 16%, 70%);
+      background: hsl(210, 20%, 92%);
+      color: hsl(210, 24%, 18%);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-1);
+      padding: 0;
+      line-height: 1;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--accent-blue);
+      color: hsl(210, 24%, 12%);
+      background: hsl(210, 20%, 86%);
+    }
+
+    .cart-item-price {
+      font-weight: 600;
+      color: var(--accent-blue);
+      min-width: 50px;
+      text-align: right;
+    }
+
+    .empty-cart-message {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--sonic-silver);
+      font-size: var(--fs-11);
+    }
+
+    .empty-cart-message ion-icon {
+      font-size: 3rem;
+      margin-block-end: 12px;
+      display: block;
+      color: hsl(210, 16%, 94%);
+    }
+
+    .cart-summary-section {
+      padding: 16px;
+      border-top: 1px solid hsl(210, 16%, 94%);
+    }
+
+    .coupon-form {
+      display: flex;
+      gap: 8px;
+      margin-block-end: 12px;
+    }
+
+    .coupon-form input {
+      flex: 1;
+      height: 40px;
+      border: 1px solid hsl(210, 16%, 86%);
+      border-radius: 6px;
+      padding: 0 10px;
+      font-size: var(--fs-12);
+    }
+
+    .coupon-form button {
+      border: none;
+      border-radius: 6px;
+      padding: 0 12px;
+      height: 40px;
+      background: var(--accent-blue);
+      color: var(--white);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-1);
+    }
+
+    .coupon-form button:hover {
+      background: hsl(208, 88%, 48%);
+    }
+
+    .coupon-message {
+      font-size: var(--fs-12);
+      color: var(--sonic-silver);
+      margin-block-end: 10px;
+      min-height: 18px;
+    }
+
+    .summary-item.discount {
+      color: hsl(145, 63%, 35%);
+      font-weight: 600;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-block-end: 12px;
+      font-size: var(--fs-11);
+      color: var(--sonic-silver);
+    }
+
+    .summary-item:last-child {
+      border-top: 1px solid hsl(210, 16%, 94%);
+      padding-top: 12px;
+      margin-top: 12px;
+      font-weight: 700;
+      color: var(--jet);
+      font-size: var(--fs-10);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--accent-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: var(--transition-1);
+      font-size: var(--fs-11);
+    }
+
+    .checkout-btn:hover {
+      background-color: hsl(208, 88%, 48%);
+      transform: translateY(-2px);
+    }
+
+    .checkout-btn:disabled {
+      background-color: hsl(210, 16%, 90%);
+      color: var(--sonic-silver);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .checkout-payment {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed hsl(210, 16%, 88%);
+    }
+
+    .checkout-payment p {
+      color: var(--jet);
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: var(--fs-12);
+    }
+
+    .payment-choice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--fs-12);
+      margin-bottom: 6px;
+      color: var(--sonic-silver);
+      cursor: pointer;
+    }
+
+    .payment-choice input {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--accent-blue);
+    }
+
+    /* Reviews Section */
+    .restaurant-reviews-section {
+      padding-block: 10px 50px;
+    }
+
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 24px;
+    }
+
+    .review-form-card,
+    .review-list-card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+    }
+
+    .review-form-card h2,
+    .review-list-card h2 {
+      font-size: var(--fs-9);
+      color: var(--jet);
+      margin-block-end: 14px;
+    }
+
+    .review-list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block-end: 10px;
+      flex-wrap: wrap;
+    }
+
+    .review-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: hsl(208, 88%, 96%);
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: var(--fs-12);
+    }
+
+    .review-meta {
+      font-size: var(--fs-12);
+      color: var(--sonic-silver);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .review-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .review-form label {
+      font-size: var(--fs-12);
+      color: var(--sonic-silver);
+      font-weight: 600;
+      margin-block-end: 4px;
+      display: inline-block;
+    }
+
+    .review-form input,
+    .review-form select,
+    .review-form textarea {
+      width: 100%;
+      border: 1px solid hsl(210, 16%, 86%);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: var(--fs-11);
+      color: var(--jet);
+      background: var(--white);
+    }
+
+    .review-form textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .review-form input:focus,
+    .review-form select:focus,
+    .review-form textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.15);
+    }
+
+    .review-submit-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--accent-blue);
+      color: var(--white);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-1);
+    }
+
+    .review-submit-btn:hover {
+      background: hsl(208, 88%, 48%);
+    }
+
+    .reviews-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .review-item {
+      border: 1px solid hsl(210, 16%, 92%);
+      border-radius: 10px;
+      padding: 14px;
+      background: hsl(210, 20%, 99%);
+    }
+
+    .review-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-block-end: 8px;
+    }
+
+    .reviewer-name {
+      font-weight: 600;
+      color: var(--jet);
+      font-size: var(--fs-11);
+    }
+
+    .review-date {
+      color: var(--sonic-silver);
+      font-size: var(--fs-12);
+    }
+
+    .review-stars {
+      color: hsl(37, 95%, 54%);
+      font-size: 1.6rem;
+      line-height: 1;
+      margin-block-end: 8px;
+      letter-spacing: 1px;
+    }
+
+    .review-text {
+      color: var(--sonic-silver);
+      font-size: var(--fs-11);
+      line-height: 1.5;
+    }
+
+    .review-empty {
+      text-align: center;
+      padding: 20px 12px;
+      color: var(--sonic-silver);
+      font-size: var(--fs-11);
+      border: 1px dashed hsl(210, 16%, 90%);
+      border-radius: 10px;
+      background: hsl(210, 20%, 99%);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .menu-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-categories-sidebar {
+        position: relative;
+        top: auto;
+        display: flex;
+        gap: 0;
+        border-radius: 0;
+      }
+
+      .category-list {
+        display: flex;
+        flex-direction: row;
+        padding: 0;
+        overflow-x: auto;
+      }
+
+      .category-btn {
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        padding: 12px 16px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .category-btn.active {
+        border-left: none;
+        border-bottom-color: var(--accent-blue);
+        background-color: var(--white);
+      }
+
+      .restaurant-menu-hero .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .restaurant-banner {
+        width: 146px;
+        height: 146px;
+        border-radius: 22px;
+      }
+
+      .cart-sidebar-sticky {
+        position: relative;
+        top: auto;
+      }
+
+      .reviews-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 574px) {
+      .menu-wrapper {
+        gap: 12px;
+      }
+
+      .restaurant-hero-content h1 {
+        font-size: var(--fs-5);
+      }
+
+      .restaurant-meta-info {
+        gap: 12px;
+      }
+
+      .item-image {
+        width: 100%;
+        height: 160px;
+      }
+
+      .item-action {
+        gap: 10px;
+      }
+
+      .restaurant-banner {
+        width: 116px;
+        height: 116px;
+        border-radius: 18px;
+      }
+
+      .review-form-card,
+      .review-list-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loading-container" data-loading-container>
+    <div class="loading-circle"></div>
+  </div>
+
+  <header class="header" data-header>
+    <div class="container">
+      <a href="./index.html" class="logo">
+        <img src="./assets/images/logo.png" width="148" height="38" alt="Quick Bite home">
+      </a>
+
+      <nav class="navbar" data-navbar>
+        <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
+          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+        </button>
+
+        <a href="./index.html" class="logo">
+          <img src="./assets/images/logo.png" width="148" height="38" alt="Quick Bite home">
+        </a>
+
+        <ul class="navbar-list">
+          <li class="navbar-item">
+            <a href="./index.html" class="navbar-link" data-nav-link>Home</a>
+          </li>
+          <li class="navbar-item">
+            <a href="./restaurants.html" class="navbar-link" data-nav-link>Restaurants</a>
+          </li>
+          <li class="navbar-item">
+            <a href="./index.html#contacts" class="navbar-link" data-nav-link>Contacts</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-action">
+        <div class="brand-hover">
+          <a href="./index.html" class="brand-trigger" aria-label="Quick Bite details">
+            <img src="./assets/images/profile-r.svg" width="28" height="28" alt="Profile initial R">
+          </a>
+          <div class="brand-popover" role="status" aria-live="polite">
+            <img src="./assets/images/profile-r.svg" width="48" height="48" alt="Profile initial R" class="profile-avatar">
+            <h4>User Profile</h4>
+            <div class="profile-details">
+              <p class="profile-row" data-profile-row><strong>Name:</strong> <span data-user-name>Guest User</span></p>
+              <p class="profile-row" data-profile-row><strong>Email:</strong> <span data-user-email>guest@quickbite.com</span></p>
+              <p class="profile-row" data-profile-row><strong>Phone:</strong> <span data-user-phone>+91 9999999999</span></p>
+              <p class="profile-row" data-profile-row><strong>City:</strong> <span data-user-city>Indore</span></p>
+            </div>
+            <form class="profile-login" data-login-form>
+              <label class="profile-label">Name</label>
+              <div class="profile-inputs">
+                <input type="text" name="name" placeholder="Enter your name" required data-login-name aria-label="Name">
+                <button type="submit" class="btn btn-primary">Login</button>
+              </div>
+            </form>
+            <button type="button" class="btn btn-outline logout-btn" data-logout>Logout</button>
+          </div>
+        </div>
+        <a href="./restaurants.html" class="btn btn-primary has-after">Order Now</a>
+      </div>
+
+      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+        <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
+      </button>
+
+      <div class="overlay" data-overlay data-nav-toggler></div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <!-- Restaurant Header with Info -->
+      <section class="restaurant-menu-hero">
+        <div class="container">
+          <div class="restaurant-banner" id="restaurant-banner">
+            <img src="./assets/images/partner-1.jpg" alt="Restaurant">
+          </div>
+          <div class="restaurant-hero-content">
+            <h1 id="restaurant-name">Restaurant Name</h1>
+            <div class="restaurant-meta-info">
+              <div class="meta-item">
+                <ion-icon name="star"></ion-icon>
+                <span id="restaurant-rating">4.5</span>
+              </div>
+              <div class="meta-item">
+                <ion-icon name="time"></ion-icon>
+                <span id="restaurant-delivery">30 mins</span>
+              </div>
+              <div class="meta-item">
+                <ion-icon name="cash"></ion-icon>
+                <span id="restaurant-delivery-fee">Free Delivery</span>
+              </div>
+            </div>
+            <p id="restaurant-desc">Discover delicious cuisine from our expert chefs</p>
+            <a href="./restaurants.html" class="btn btn-secondary has-after" style="margin-top: 16px;">
+              <ion-icon name="arrow-back" aria-hidden="true"></ion-icon>
+              <span>Back to Restaurants</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section class="section">
+        <div class="container">
+          <div class="menu-wrapper">
+            <!-- Categories Sidebar -->
+            <aside class="menu-categories-sidebar">
+              <h3>Menu</h3>
+              <ul class="category-list" id="category-list">
+                <li class="category-item">
+                  <button class="category-btn active" data-category="all">All Items</button>
+                </li>
+              </ul>
+            </aside>
+
+            <!-- Menu Items -->
+            <div class="menu-items-main">
+              <div class="menu-items-list" id="menu-items-container">
+                <div style="padding: 40px; text-align: center; color: var(--sonic-silver);">
+                  Loading menu items...
+                </div>
+              </div>
+            </div>
+
+            <!-- Cart Sidebar -->
+            <aside class="cart-sidebar-sticky">
+              <div class="cart-sidebar-header">
+                <span>Your Order</span>
+              </div>
+
+              <div class="cart-items-list" id="cart-items-list">
+                <div class="empty-cart-message">
+                  <ion-icon name="bag-outline"></ion-icon>
+                  <p>No items</p>
+                </div>
+              </div>
+
+              <div class="cart-summary-section">
+                <form class="coupon-form" id="coupon-form">
+                  <input type="text" id="coupon-code" placeholder="Apply coupon code">
+                  <button type="submit">Apply</button>
+                </form>
+                <p class="coupon-message" id="coupon-message"></p>
+                <div class="summary-item">
+                  <span>Subtotal</span>
+                  <span id="cart-subtotal">0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>Delivery Charge</span>
+                  <span id="cart-delivery">0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>Tax (18%)</span>
+                  <span id="cart-tax">0.00</span>
+                </div>
+                <div class="summary-item discount">
+                  <span>Coupon Discount</span>
+                  <span id="cart-discount">0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>Total</span>
+                  <span id="cart-total">0.00</span>
+                </div>
+                <div class="checkout-payment">
+                  <p>Payment Method</p>
+                  <label class="payment-choice">
+                    <input type="radio" name="checkout-payment-method" value="cod" checked>
+                    <span>Cash on Delivery</span>
+                  </label>
+                  <label class="payment-choice">
+                    <input type="radio" name="checkout-payment-method" value="upi">
+                    <span>UPI</span>
+                  </label>
+                  <label class="payment-choice">
+                    <input type="radio" name="checkout-payment-method" value="card">
+                    <span>Credit / Debit Card</span>
+                  </label>
+                </div>
+                <button class="checkout-btn" id="checkout-btn" disabled>Checkout</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section restaurant-reviews-section" id="reviews">
+        <div class="container">
+          <div class="reviews-layout">
+            <div class="review-form-card">
+              <h2>Write a Review</h2>
+              <p class="section-text" style="margin-bottom: 12px;">Rate food quality, delivery speed, and overall experience.</p>
+              <form id="review-form" class="review-form">
+                <div>
+                  <label for="reviewer-name">Your Name</label>
+                  <input type="text" id="reviewer-name" name="reviewerName" placeholder="Enter your name" required>
+                </div>
+                <div>
+                  <label for="review-rating">Rating</label>
+                  <select id="review-rating" name="reviewRating" required>
+                    <option value="5">5 Stars - Excellent</option>
+                    <option value="4">4 Stars - Good</option>
+                    <option value="3">3 Stars - Average</option>
+                    <option value="2">2 Stars - Poor</option>
+                    <option value="1">1 Star - Bad</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="review-comment">Your Review</label>
+                  <textarea id="review-comment" name="reviewComment" placeholder="Share your experience..." required></textarea>
+                </div>
+                <button type="submit" class="review-submit-btn">Submit Review</button>
+              </form>
+            </div>
+
+            <div class="review-list-card">
+              <div class="review-list-header">
+                <h2 style="margin:0;">Customer Reviews</h2>
+                <strong id="review-count" class="review-count-badge">0</strong>
+              </div>
+              <p class="review-meta">Average Rating: <strong id="review-average">0.0</strong>/5</p>
+              <div id="reviews-list" class="reviews-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="section footer-top grid-list">
+        <div class="footer-brand">
+          <a href="./index.html" class="logo">
+            <img src="./assets/images/logo.png" width="149" height="38" alt="Quick Bite home">
+          </a>
+          <p class="footer-text">Your favorite restaurants, delivered to your door.</p>
+        </div>
+
+        <div class="footer-list">
+          <p class="footer-list-title">Quick links</p>
+          <ul>
+            <li><a href="./index.html" class="footer-link">Home</a></li>
+            <li><a href="./restaurants.html" class="footer-link">Restaurants</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-list">
+          <p class="footer-list-title">Contact us</p>
+          <ul>
+            <li><a href="tel:+1234567890" class="footer-link">+91 9999999999</a></li>
+            <li><a href="mailto:support@quickbite.com" class="footer-link">quickbite12@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2025 Quick Bite. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/script.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    // Restaurant data with menus
+    const restaurantData = {
+      1: {
+        name: "Panjabi Rasoi",
+        image: "./assets/images/restaurant-1-steak.jpg",
+        rating: "4.5",
+        deliveryTime: "30 mins",
+        deliveryFee: "Free Delivery",
+        description: "Authentic Punjabi dhaba flavors with rich curries and tandoor specials.",
+        categories: {
+          "Starters": [
+            { name: "Paneer Tikka", price: 320, description: "Char-grilled paneer with smoky masala.", image: "https://carveyourcraving.com/wp-content/uploads/2021/10/paneer-tikka-skewers.jpg" },
+            { name: "Amritsari Fish Fry", price: 360, description: "Crispy fish marinated in ajwain spices.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR856b3nKcRwcbYlYbqIMQHv8MaRyVih7RvIA&s" }
+          ],
+          "Main Course": [
+            { name: "Butter Chicken", price: 420, description: "Creamy tomato gravy with tender chicken.", image: "https://www.mysavoryadventures.com/wp-content/uploads/2023/04/restaurant-style-butter-chicken.jpg" },
+            { name: "Dal Makhani", price: 290, description: "Slow-cooked black lentils with butter.", image: "https://www.funfoodfrolic.com/wp-content/uploads/2023/04/Dal-Makhani-Blog.jpg" }
+          ]
+        }
+      },
+      2: {
+        name: "Maharaja Darbar",
+        image: "./assets/images/restaurant-2-bistro.jpg",
+        rating: "4.4",
+        deliveryTime: "35 mins",
+        deliveryFee: "Rs 49 Delivery",
+        description: "Royal North Indian dining with rich gravies and kebabs.",
+        categories: {
+          "Royal Kebabs": [
+            { name: "Seekh Kebab", price: 380, description: "Juicy minced kebabs grilled in tandoor.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR93N09U6Gm5SDMgUhc4rhO0LhR0C-HAS-qog&s" },
+            { name: "Murgh Malai Tikka", price: 390, description: "Creamy chicken tikka with mild spices.", image: "https://www.chilitochoc.com/wp-content/uploads/2022/11/chicken-malai-boti-with-green-chutney-1-500x375.jpg" }
+          ],
+          "Signature Curries": [
+            { name: "Mutton Rogan Josh", price: 470, description: "Kashmiri style mutton curry.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTX1gfC8Ma8JttP7IOFaPHT-7F0R79cTKsBWg&s" },
+            { name: "Shahi Paneer", price: 340, description: "Cottage cheese in rich cashew gravy.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9797Xh8V0bq9S0LMEBMskIoAPOxnXdsgDkw&s" }
+          ]
+        }
+      },
+      3: {
+        name: "Sattvik Bhoj",
+        image: "./assets/images/restaurant-3-healthy.jpg",
+        rating: "4.3",
+        deliveryTime: "25 mins",
+        deliveryFee: "Free Delivery",
+        description: "Pure vegetarian Indian meals made fresh with home-style taste.",
+        categories: {
+          "Healthy Thali": [
+            { name: "Mini Sattvik Thali", price: 280, description: "Dal, sabzi, roti, rice and salad.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXMvqkAlJLGNoSdhzyA8TxBQIh0czLJ52v3w&s" },
+            { name: "Millet Khichdi Bowl", price: 240, description: "Wholesome millet and moong khichdi.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRddqCzP0Vi4oAXCY6u3aKaXUa6vfBGpsB-WA&s" }
+          ],
+          "Curries": [
+            { name: "Palak Paneer", price: 310, description: "Paneer cubes in creamy spinach gravy.", image: "https://www.vegkit.com/wp-content/uploads/sites/2/2024/02/palak_tofu_paneer_1.jpg" },
+            { name: "Aloo Jeera", price: 220, description: "Sauteed potatoes with cumin and herbs.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS63xbczb0d9FqzxSs3QDs3mKBCZCgDzSdK0w&s" }
+          ]
+        }
+      },
+      4: {
+        name: "Tandoori Ghar",
+        image: "./assets/images/restaurant-4-pizza.avif",
+        rating: "4.2",
+        deliveryTime: "34 mins",
+        deliveryFee: "Rs 39 Delivery",
+        description: "Classic Indian tandoori kitchen with smoky breads and grills.",
+        categories: {
+          "Tandoor Specials": [
+            { name: "Tandoori Chicken", price: 430, description: "Half chicken roasted in clay oven.", image: "https://www.allrecipes.com/thmb/ygY1JXP8_IkDSjPPW5VH2dTiMMU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/50347-indian-tandoori-chicken-DDMFS-4x3-3035-205e98c80b2f4275b5bd010c396d9149.jpg" },
+            { name: "Hara Bhara Kabab", price: 290, description: "Spinach and peas kebab patties.", image: "https://carveyourcraving.com/wp-content/uploads/2024/03/hara-bhara-kebab_.jpg" }
+          ],
+          "Breads & Rice": [
+            { name: "Garlic Naan", price: 75, description: "Buttery naan topped with garlic.", image: "https://redstaryeast.com/wp-content/uploads/2015/02/Homemade-Garlic-Naan-72-dpi-smaller.jpeg" },
+            { name: "Jeera Rice", price: 160, description: "Aromatic basmati with cumin tempering.", image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/12/jeera-rice-recipe.jpg" }
+          ]
+        }
+      },
+      5: {
+        name: "Masala Junction",
+        image: "./assets/images/restaurant-5-chinese.jpg",
+        rating: "4.1",
+        deliveryTime: "28 mins",
+        deliveryFee: "Free Delivery",
+        description: "Bold Indian spices, street-style starters and comfort curries.",
+        categories: {
+          "Street Favorites": [
+            { name: "Pav Bhaji", price: 210, description: "Mumbai-style buttery pav bhaji.", image: "https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Instant-Pot-Mumbai-Pav-Bhaji-Recipe.jpg" },
+            { name: "Dahi Papdi Chaat", price: 180, description: "Crispy papdi with yogurt and chutneys.", image: "https://thewhiskaddict.com/wp-content/uploads/2025/03/IMG_1697-scaled.jpg" }
+          ],
+          "Indian Mains": [
+            { name: "Kadai Chicken", price: 390, description: "Chicken tossed in roasted masala.", image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2023/09/kadai-chicken-karahi-chicken-recipe.jpg" },
+            { name: "Chole Masala", price: 250, description: "Punjabi chickpea curry.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl949jrdLZseI1fRYRqcoOiKw-RR8xMmNRNw&s" }
+          ]
+        }
+      },
+      6: {
+        name: "Desi Zaika",
+        image: "./assets/images/restaurant-6-indian.jpg",
+        rating: "4.6",
+        deliveryTime: "32 mins",
+        deliveryFee: "Rs 49 Delivery",
+        description: "Premium Indian kitchen known for rich gravies and handcrafted breads.",
+        categories: {
+          "Chef Specials": [
+            { name: "Chicken Tikka Masala", price: 430, description: "Tandoori chicken in creamy sauce.", image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/06/chicken-tikka-masala.jpg" },
+            { name: "Paneer Lababdar", price: 350, description: "Paneer in tomato-cashew masala.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWphztZE_HUrg2N8YWi8YWLKhxOXK5T5kArg&s" }
+          ],
+          "Biryani & Rice": [
+            { name: "Hyderabadi Chicken Biryani", price: 420, description: "Dum-cooked biryani with saffron.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_UqbbQgfNMWWdx4d1CEnDwAUsVDxDLS52KA&s" },
+            { name: "Veg Pulao", price: 230, description: "Fragrant rice with mixed vegetables.", image: "https://cdn1.foodviva.com/static-content/food-images/rice-recipes/vegetable-pulav-recipe/vegetable-pulav-recipe.jpg" }
+          ]
+        }
+      },
+      7: {
+        name: "Nawabi Kitchen",
+        image: "./assets/images/restaurant-7-sushi.jpg",
+        rating: "4.3",
+        deliveryTime: "33 mins",
+        deliveryFee: "Rs 59 Delivery",
+        description: "Lucknow-inspired biryanis and kebabs with nawabi richness.",
+        categories: {
+          "Nawabi Starters": [
+            { name: "Galouti Kabab", price: 410, description: "Melt-in-mouth kebab with spices.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq9PWwt1E1HPDZa4gfn-x4IrmRQDaXvVxMbw&s" },
+            { name: "Paneer Gilafi Seekh", price: 320, description: "Seekh kebab coated with vegetables.", image: "https://marketing.nbstatic.in/content/gilafi-paneer-seekh-recipe/images/banner.jpg" }
+          ],
+          "Dum Biryani": [
+            { name: "Nawabi Mutton Biryani", price: 520, description: "Slow-cooked fragrant mutton biryani.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRn-D19XlwjVrOoap3vMzPJWKQiJcfEBlU5KQ&s" },
+            { name: "Nizami Veg Biryani", price: 340, description: "Layered biryani with fried onions.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZrgHf0GdsBJ781OUxC6f9SnDF6Ig85LxGXw&s" }
+          ]
+        }
+      },
+      8: {
+        name: "Annapurna Bhavan",
+        image: "./assets/images/restaurant-8-tacos.jpg",
+        rating: "4.2",
+        deliveryTime: "22 mins",
+        deliveryFee: "Free Delivery",
+        description: "Pure veg Indian comfort meals, quick service and homely taste.",
+        categories: {
+          "South Indian": [
+            { name: "Masala Dosa", price: 170, description: "Crisp dosa with potato masala.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYH7H-KRy-dnN9To-d5TJu7dKpY3f_nr0w3Q&s" },
+            { name: "Idli Sambar", price: 130, description: "Soft idli served with sambar.", image: "https://shwetainthekitchen.com/wp-content/uploads/2022/01/Idli-Sambar-500x500.jpg" }
+          ],
+          "North Indian": [
+            { name: "Paneer Butter Masala", price: 330, description: "Paneer cubes in buttery gravy.", image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2021/07/paneer-butter-masala.webp" },
+            { name: "Aloo Paratha Combo", price: 220, description: "Stuffed paratha with curd and pickle.", image: "https://rotimatic.com/cdn/shop/articles/aloo_paratha.webp?v=1701085444" }
+          ]
+        }
+      },
+      9: {
+        name: "Roti Mahal",
+        image: "./assets/images/restaurant-9-burger.jpg",
+        rating: "4.1",
+        deliveryTime: "20 mins",
+        deliveryFee: "Free Delivery",
+        description: "Indian wraps, rolls and Order Bites with desi flavors.",
+        categories: {
+          "Kathi Rolls": [
+            { name: "Chicken Kathi Roll", price: 230, description: "Layered paratha with spicy chicken.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAOnkHVfNFEiHXra2JvbyYMhDP4o5yLscOtg&s" },
+            { name: "Paneer Kathi Roll", price: 210, description: "Smoky paneer with mint chutney.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVD5qliL-IdZKoyVbAeJ5DoBJqbqGHo0cvkg&s" }
+          ],
+          "Order Bites": [
+            { name: "Masala Kulcha", price: 150, description: "Stuffed kulcha with chole dip.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTslJWg0byb6hdfIWM5JMTltZ_YITx2Q0VRA&s" },
+            { name: "Mirchi Pakoda", price: 130, description: "Crispy stuffed green chilli fritters.", image: "https://i.ytimg.com/vi/VukqoaOQ-zo/maxresdefault.jpg" }
+          ]
+        }
+      },
+      10: {
+        name: "Ghar Ka Swad",
+        image: "./assets/images/restaurant-10-pho.jpg",
+        rating: "4.0",
+        deliveryTime: "26 mins",
+        deliveryFee: "Free Delivery",
+        description: "Everyday Indian home-style meals cooked with balanced spices.",
+        categories: {
+          "Lunch Combos": [
+            { name: "Rajma Chawal", price: 230, description: "Classic rajma served with steamed rice.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtA9FRgaAHYBlbmA-35RxRzyKfJ5t9dEtsmg&s" },
+            { name: "Kadhi Chawal", price: 220, description: "Punjabi kadhi with fragrant rice.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7JakS3VBVB0s_eDi0Sco2U0wVoeocJz81oA&s" }
+          ],
+          "Sabzi & Roti": [
+            { name: "Bhindi Masala", price: 250, description: "Tender okra sauteed with masala.", image: "https://aromaticessence.co/wp-content/uploads/2022/06/punjabi_bhindi_masala_gravy_featured.jpg" },
+            { name: "Tawa Roti (4 pcs)", price: 60, description: "Soft whole wheat rotis.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFV38E_ENzxIYXEjmCMcC85yJXnomdK1dp1g&s" }
+          ]
+        }
+      },
+      11: {
+        name: "Tawa Tandoor",
+        image: "./assets/images/restaurant-11-grill.jpg",
+        rating: "4.4",
+        deliveryTime: "35 mins",
+        deliveryFee: "Rs 39 Delivery",
+        description: "Live grill and tawa favorites with signature Indian marinades.",
+        categories: {
+          "Grilled Selection": [
+            { name: "Tandoori Fish Tikka", price: 470, description: "Fish tikka with lemon butter.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqwbjB2LGN8ptBLpE186wVKWdF7cdxMbTM4g&s" },
+            { name: "Chicken Reshmi Kebab", price: 420, description: "Soft kebabs with cream marinade.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAt0vJmpMc8WMk-ZG7-DItwLpliVZglwr9hA&s" }
+          ],
+          "Tawa Specials": [
+            { name: "Mutton Seekh Masala", price: 460, description: "Seekh kebab in rich gravy.", image: "https://i.ytimg.com/vi/0Jx0trC-LRY/maxresdefault.jpg" },
+            { name: "Paneer Tawa Masala", price: 330, description: "Paneer tossed on hot tawa spices.", image: "https://www.cubesnjuliennes.com/wp-content/uploads/2023/12/Tawa-Paneer-Masala-Recipe.jpg" }
+          ]
+        }
+      },
+      12: {
+        name: "Biryani Baithak",
+        image: "./assets/images/restaurant-12-pasta.jpg",
+        rating: "4.3",
+        deliveryTime: "38 mins",
+        deliveryFee: "Rs 49 Delivery",
+        description: "Aromatic biryanis and festive Indian meals for hearty cravings.",
+        categories: {
+          "Biryani Pots": [
+            { name: "Lucknowi Chicken Biryani", price: 430, description: "Delicate spices with long-grain rice.", image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2016/07/awadhi-chicken-biryani-.jpg" },
+            { name: "Kolkata Mutton Biryani", price: 520, description: "Mutton biryani with aloo and aroma.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv8v_oXqVzoInAjT3oPiF9ue63vJNZU9fH5w&s" }
+          ],
+          "Desserts": [
+            { name: "Gulab Jamun", price: 120, description: "Soft khoya dumplings in syrup.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-LFx_QJJCNAbE-pU6-nCgISYcaqpin_5mDA&s" },
+            { name: "Rasmalai", price: 140, description: "Creamy saffron milk dessert.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQKRN8_L8bzbrsJNA3ksQpgMMD8ynTG6aUnQ&s" }
+          ]
+        }
+      }
+    };
+    // Get restaurant ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const restaurantId = params.get('id') || 1;
+    const restaurant = restaurantData[restaurantId];
+    const reviewStorageKey = `quickbite_reviews_${restaurantId}`;
+    let reviews = [];
+
+    function stringHash(value) {
+      let hash = 0;
+      for (let i = 0; i < value.length; i++) {
+        hash = ((hash << 5) - hash) + value.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash);
+    }
+
+    function getFoodImageUrl(itemName) {
+      const name = String(itemName || '').toLowerCase();
+      if (/(chicken|mutton|fish|kebab|tikka|rogan|seekh)/.test(name)) return './assets/images/rest-3.jpg';
+      if (/(paneer|dosa|idli|paratha|chaat|gulab|rasmalai|veg|aloo|dal|rajma|kadhi|bhindi)/.test(name)) return './assets/images/rest-2.jpg';
+      return './assets/images/rest-1.jpg';
+    }
+
+    function escapeHtml(value) {
+      return value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getStoredReviews() {
+      try {
+        const saved = localStorage.getItem(reviewStorageKey);
+        return saved ? JSON.parse(saved) : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveReviews() {
+      localStorage.setItem(reviewStorageKey, JSON.stringify(reviews));
+    }
+
+    function renderReviews() {
+      const list = document.getElementById('reviews-list');
+      const count = document.getElementById('review-count');
+      const average = document.getElementById('review-average');
+
+      if (!list || !count || !average) return;
+      count.textContent = reviews.length;
+
+      if (reviews.length === 0) {
+        average.textContent = '0.0';
+        list.innerHTML = '<div class="review-empty">No reviews yet. Be the first to review this restaurant.</div>';
+        return;
+      }
+
+      const avg = reviews.reduce((sum, item) => sum + Number(item.rating || 0), 0) / reviews.length;
+      average.textContent = avg.toFixed(1);
+
+      list.innerHTML = reviews.map((review) => {
+        const stars = '\u2605'.repeat(review.rating) + '\u2606'.repeat(5 - review.rating);
+        return `<article class="review-item">
+          <div class="review-item-head">
+            <span class="reviewer-name">${escapeHtml(review.name)}</span>
+            <span class="review-date">${escapeHtml(review.createdAt)}</span>
+          </div>
+          <div class="review-stars" aria-label="${review.rating} out of 5 stars">${stars}</div>
+          <p class="review-text">${escapeHtml(review.comment)}</p>
+        </article>`;
+      }).join('');
+    }
+
+    function initializeReviews() {
+      const form = document.getElementById('review-form');
+      if (!form) return;
+
+      reviews = getStoredReviews();
+      renderReviews();
+
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const nameField = document.getElementById('reviewer-name');
+        const ratingField = document.getElementById('review-rating');
+        const commentField = document.getElementById('review-comment');
+
+        const name = nameField.value.trim();
+        const comment = commentField.value.trim();
+        const rating = Number(ratingField.value);
+
+        if (!name || !comment || !rating) return;
+
+        reviews.unshift({
+          name,
+          comment,
+          rating,
+          createdAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+        });
+
+        saveReviews();
+        renderReviews();
+        form.reset();
+        ratingField.value = '5';
+      });
+    }
+
+    if (restaurant) {
+      // Update restaurant info
+      document.getElementById('restaurant-name').textContent = restaurant.name;
+      document.getElementById('restaurant-rating').textContent = restaurant.rating;
+      document.getElementById('restaurant-delivery').textContent = restaurant.deliveryTime;
+      document.getElementById('restaurant-delivery-fee').textContent = restaurant.deliveryFee;
+      document.getElementById('restaurant-desc').textContent = restaurant.description;
+      const bannerImage = document.querySelector('#restaurant-banner img');
+      bannerImage.src = restaurant.image || './assets/images/partner-1.jpg';
+      bannerImage.alt = `${restaurant.name} logo`;
+
+      // Build category list and menu items
+      const categoryList = document.getElementById('category-list');
+      const menuContainer = document.getElementById('menu-items-container');
+
+      categoryList.innerHTML = '<li class="category-item"><button class="category-btn active" data-category="all">All Items</button></li>';
+
+      let menuHTML = '';
+      Object.keys(restaurant.categories).forEach((category) => {
+        const categoryKey = category.toLowerCase().replace(/\s/g, '-');
+
+        // Add category button
+        const li = document.createElement('li');
+        li.className = 'category-item';
+        const btn = document.createElement('button');
+        btn.className = 'category-btn';
+        btn.setAttribute('data-category', categoryKey);
+        btn.textContent = category;
+        li.appendChild(btn);
+        categoryList.appendChild(li);
+
+        // Add menu section
+        menuHTML += `<div class="menu-category-section" data-category="${categoryKey}">
+          <div class="category-header">
+            <h2>${category}</h2>
+          </div>
+          <div class="menu-items-list">`;
+
+        restaurant.categories[category].forEach((item) => {
+          const itemImage = item.image || getFoodImageUrl(item.name);
+          const googleImageSearchUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.name + ' food')}`;
+          const safeName = item.name.replace(/'/g, "\\'");
+          menuHTML += `<div class="menu-item">
+            <div class="item-image">
+              <a href="${googleImageSearchUrl}" target="_blank" rel="noopener noreferrer">
+                <img src="${itemImage}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='./assets/images/rest-1.jpg';">
+              </a>
+            </div>
+            <div class="item-details">
+              <h3>${item.name}</h3>
+              <p class="item-description">${item.description}</p>
+            </div>
+            <div class="item-action">
+              <span class="item-price">Rs ${item.price}</span>
+              <button class="add-to-cart-btn" onclick="addToCart('${safeName}', ${item.price})">Add</button>
+            </div>
+          </div>`;
+        });
+
+        menuHTML += '</div></div>';
+      });
+
+      menuContainer.innerHTML = menuHTML;
+
+      // Category filter
+      document.querySelectorAll('.category-btn').forEach((btn) => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.category-btn').forEach((b) => b.classList.remove('active'));
+          this.classList.add('active');
+
+          const category = this.getAttribute('data-category');
+          document.querySelectorAll('.menu-category-section').forEach((section) => {
+            if (category === 'all') {
+              section.style.display = 'block';
+            } else {
+              section.style.display = section.getAttribute('data-category') === category ? 'block' : 'none';
+            }
+          });
+        });
+      });
+    }
+
+    initializeReviews();
+
+    // Cart functionality
+    let cart = [];
+    const couponCodeInput = document.getElementById('coupon-code');
+    const couponForm = document.getElementById('coupon-form');
+    const couponMessage = document.getElementById('coupon-message');
+    const couponDiscountEl = document.getElementById('cart-discount');
+    const deliveryEl = document.getElementById('cart-delivery');
+    const paymentMethodInputs = document.querySelectorAll('input[name="checkout-payment-method"]');
+    const validCoupon = 'QUICKBITE30';
+    let isCouponApplied = false;
+
+    function parseDeliveryCharge(deliveryText) {
+      if (!deliveryText) return 0;
+      const normalized = deliveryText.trim().toLowerCase();
+      if (normalized.includes('free')) return 0;
+
+      const rsMatch = deliveryText.match(/(?:rs|₹)\s*([0-9]+(?:\.[0-9]+)?)/i);
+      if (rsMatch) return Math.round(Number(rsMatch[1]));
+
+      const dollarMatch = deliveryText.match(/\$\s*([0-9]+(?:\.[0-9]+)?)/);
+      if (dollarMatch) {
+        const usd = Number(dollarMatch[1]);
+        const inrRate = 83;
+        return Math.round(usd * inrRate);
+      }
+
+      const numberMatch = deliveryText.match(/([0-9]+(?:\.[0-9]+)?)/);
+      return numberMatch ? Math.round(Number(numberMatch[1])) : 0;
+    }
+
+    function addToCart(itemName, price) {
+      const existingItem = cart.find((item) => item.name === itemName);
+      if (existingItem) {
+        existingItem.qty++;
+      } else {
+        cart.push({ name: itemName, price, qty: 1 });
+      }
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById('cart-items-list');
+      const badge = document.getElementById('cart-badge');
+      const subtotal = document.getElementById('cart-subtotal');
+      const tax = document.getElementById('cart-tax');
+      const total = document.getElementById('cart-total');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (cart.length === 0) {
+        cartList.innerHTML = `<div class="empty-cart-message">
+          <ion-icon name="bag-outline"></ion-icon>
+          <p>No items</p>
+        </div>`;
+        if (badge) badge.textContent = '0';
+        checkoutBtn.disabled = true;
+        isCouponApplied = false;
+        couponMessage.textContent = '';
+        couponCodeInput.value = '';
+        subtotal.textContent = 'Rs 0';
+        deliveryEl.textContent = 'Rs 0';
+        tax.textContent = 'Rs 0';
+        couponDiscountEl.textContent = 'Rs 0';
+        total.textContent = 'Rs 0';
+        return;
+      }
+
+      let html = '';
+      let totalQty = 0;
+      let subtotalAmount = 0;
+
+      cart.forEach((item) => {
+        totalQty += item.qty;
+        subtotalAmount += item.price * item.qty;
+        html += `<div class="cart-item">
+          <span class="cart-item-name">${item.name}</span>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="updateQty('${item.name}', -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty('${item.name}', 1)">+</button>
+          </div>
+          <span class="cart-item-price">Rs ${(item.price * item.qty)}</span>
+        </div>`;
+      });
+
+      const deliveryCharge = parseDeliveryCharge(restaurant.deliveryFee);
+      const taxAmount = Math.round(subtotalAmount * 0.18);
+      const beforeDiscountTotal = subtotalAmount + deliveryCharge + taxAmount;
+      const discountAmount = isCouponApplied ? Math.round(beforeDiscountTotal * 0.30) : 0;
+      const totalAmount = beforeDiscountTotal - discountAmount;
+
+      cartList.innerHTML = html;
+      if (badge) badge.textContent = totalQty;
+      subtotal.textContent = 'Rs ' + subtotalAmount;
+      deliveryEl.textContent = 'Rs ' + deliveryCharge;
+      tax.textContent = 'Rs ' + taxAmount;
+      couponDiscountEl.textContent = '- Rs ' + discountAmount;
+      total.textContent = 'Rs ' + totalAmount;
+      checkoutBtn.disabled = false;
+    }
+
+    function updateQty(itemName, change) {
+      const item = cart.find((i) => i.name === itemName);
+      if (item) {
+        item.qty += change;
+        if (item.qty <= 0) {
+          cart = cart.filter((i) => i.name !== itemName);
+        }
+        updateCart();
+      }
+    }
+
+    document.getElementById('checkout-btn').addEventListener('click', function() {
+      if (cart.length > 0) {
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const delivery = parseDeliveryCharge(restaurant.deliveryFee);
+        const tax = Math.round(subtotal * 0.18);
+        const beforeDiscountTotal = subtotal + delivery + tax;
+        const discount = isCouponApplied ? Math.round(beforeDiscountTotal * 0.30) : 0;
+        const total = beforeDiscountTotal - discount;
+        const selectedPayment = document.querySelector('input[name="checkout-payment-method"]:checked');
+        const paymentMethod = selectedPayment ? selectedPayment.value : 'cod';
+
+        localStorage.setItem('quickbite_payment_preferences', JSON.stringify({
+          method: paymentMethod
+        }));
+
+        const orderPayload = {
+          restaurant: restaurant.name,
+          items: cart,
+          subtotal,
+          delivery,
+          tax,
+          discount,
+          total,
+          paymentMethod,
+          couponApplied: isCouponApplied
+        };
+
+        sessionStorage.setItem('quickbite_last_order', JSON.stringify(orderPayload));
+        window.location.href = './order-confirmation.html';
+      }
+    });
+
+    couponForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const enteredCode = couponCodeInput.value.trim().toUpperCase();
+
+      if (enteredCode === validCoupon) {
+        isCouponApplied = true;
+        couponMessage.textContent = 'Coupon applied: 30% off on total bill.';
+        couponMessage.style.color = 'hsl(145, 63%, 35%)';
+      } else {
+        isCouponApplied = false;
+        couponMessage.textContent = 'Invalid coupon code. Try QUICKBITE30';
+        couponMessage.style.color = 'hsl(0, 72%, 48%)';
+      }
+
+      updateCart();
+    });
+
+    try {
+      const savedPayment = JSON.parse(localStorage.getItem('quickbite_payment_preferences') || '{}');
+      if (savedPayment.method) {
+        const savedMethod = document.querySelector(`input[name="checkout-payment-method"][value="${savedPayment.method}"]`);
+        if (savedMethod) savedMethod.checked = true;
+      }
+    } catch (error) {
+      // ignore malformed local storage values
+    }
+
+    paymentMethodInputs.forEach((input) => {
+      input.addEventListener('change', () => {
+        localStorage.setItem('quickbite_payment_preferences', JSON.stringify({
+          method: input.value
+        }));
+      });
+    });
+
+    // Initialize
+    updateCart();
+  </script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
